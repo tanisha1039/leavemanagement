@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Manage Leave</title></head>
+<body>
+<h2>Manager – Approve / Deny Requests</h2>
+<p>
+    <a th:href="@{/}">Home</a> |
+    <a th:href="@{/list}">Leave List</a>
+</p>
+
+<table border="1" cellpadding="6">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Employee</th>
+        <th>Reason</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="l : ${leaves}">
+        <td th:text="${l.id}"></td>
+        <td th:text="${l.employee.name}"></td>
+        <td th:text="${l.reason}"></td>
+        <td th:text="${l.startDate}"></td>
+        <td th:text="${l.endDate}"></td>
+        <td th:text="${l.status}"></td>
+        <td>
+            <form th:action="@{'/approve/' + ${l.id}}" method="post" th:if="${l.status == 'PENDING'}" style="display:inline;">
+                <button type="submit">Approve</button>
+            </form>
+            <form th:action="@{'/deny/' + ${l.id}}" method="post" th:if="${l.status == 'PENDING'}" style="display:inline;">
+                <button type="submit">Deny</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

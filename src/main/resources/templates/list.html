@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Leave List</title></head>
+<body>
+<h2>All Leave Requests</h2>
+<p>
+    <a th:href="@{/apply-leave}">Apply Leave</a> |
+    <a th:href="@{/manage}">Manager View</a>
+</p>
+
+<table border="1" cellpadding="6">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Employee</th>
+        <th>Reason</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="l : ${leaves}">
+        <td th:text="${l.id}"></td>
+        <td th:text="${l.employee.name}"></td>
+        <td th:text="${l.reason}"></td>
+        <td th:text="${l.startDate}"></td>
+        <td th:text="${l.endDate}"></td>
+        <td th:text="${l.status}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<p><a th:href="@{/}">Home</a></p>
+</body>
+</html>
